@@ -1,0 +1,9 @@
+[package]
+name = "self-replace-safe"
+version = "0.1.0"
+edition = "2021"
+description = "替换正在运行的可执行文件，不依赖链接器初始化钩子"
+
+[lib]
+name = "self_replace_safe"
+path = "src/lib.rs"
