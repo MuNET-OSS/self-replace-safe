@@ -13,8 +13,9 @@ self_replace_safe::clean_leftovers();
 ## 为什么不用 self-replace
 
 `self-replace` 在 Windows 上把删旧文件的钩子注册在 `.CRT$XCV` 初始化表里，靠 CRT 启动时执行。
-用 `lld-link` 链接时这些段不会被并进 `.CRT` 初始化表，钩子不会执行，于是程序目录和临时目录里
-会留下 `.__relocated__.exe`、`.__selfdelete__.exe` 这类随机名副本。
+用它做自更新时遇到过程序目录和临时目录残留 `.<程序名>.<随机串>.__relocated__.exe`、
+`.__selfdelete__.exe` 这类临时文件的问题。清理依赖 CRT 初始化钩子不好排查也不好保证，
+所以这里换一套不依赖链接器行为的做法。
 
 这个 crate 不依赖任何链接器特性：
 
